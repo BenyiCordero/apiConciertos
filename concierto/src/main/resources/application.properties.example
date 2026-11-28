@@ -1,0 +1,8 @@
+spring.application.name=concierto
+server.port=8070
+server.address=0.0.0.0
+
+spring.mongodb.uri=mongodb+srv://USUARIO:CONTRASENA@CLUSTER.mongodb.net/
+spring.mongodb.database=ConciertosDB
+
+spring.jackson.time-zone=America/Mexico_City

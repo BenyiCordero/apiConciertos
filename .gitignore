@@ -1,0 +1,30 @@
+# Java / Spring Boot
+concierto/target/
+*.class
+
+# Android / Gradle
+conciertos/app/build/
+conciertos/build/
+conciertos/.gradle/
+conciertos/local.properties
+*.apk
+
+# Frontend web no utilizado en la publicación móvil
+front/
+
+# IDEs
+.idea/
+*.iml
+concierto/.idea/
+conciertos/.idea/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/application-local.properties
+concierto/src/main/resources/application.properties
+
+# Operating system
+.DS_Store
+Thumbs.db
