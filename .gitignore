@@ -6,6 +6,7 @@ concierto/target/
 conciertos/app/build/
 conciertos/build/
 conciertos/.gradle/
+conciertos/.kotlin/
 conciertos/local.properties
 *.apk
 
