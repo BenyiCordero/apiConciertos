@@ -11,6 +11,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.utl.conciertos.presentation.auth.LoginScreen
+import com.utl.conciertos.presentation.auth.RegisterScreen
 import com.utl.conciertos.presentation.concerts.ConcertDetailScreen
 import com.utl.conciertos.presentation.concerts.ConcertFormScreen
 import com.utl.conciertos.presentation.concerts.ConcertListScreen
@@ -33,8 +35,23 @@ class MainActivity : ComponentActivity() {
 private fun ConciertosNavigation() {
     val navController = rememberNavController()
 
-    // La API es pública; la aplicación entra directamente al catálogo.
-    NavHost(navController = navController, startDestination = "home/Invitado") {
+    NavHost(navController = navController, startDestination = "login") {
+        composable("login") {
+            LoginScreen(
+                onRegister = { navController.navigate("register") },
+                onSuccess = { name ->
+                    navController.navigate("home/${Uri.encode(name)}") {
+                        popUpTo("login") { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable("register") {
+            RegisterScreen(
+                onBack = { navController.popBackStack() },
+                onSuccess = { navController.popBackStack() }
+            )
+        }
         composable(
             route = "home/{userName}",
             arguments = listOf(navArgument("userName") { type = NavType.StringType })
@@ -42,7 +59,12 @@ private fun ConciertosNavigation() {
             HomeScreen(
                 userName = Uri.decode(entry.arguments?.getString("userName").orEmpty()),
                 onConcerts = { navController.navigate("concerts") },
-                onCreate = { navController.navigate("form") }
+                onCreate = { navController.navigate("form") },
+                onLogout = {
+                    navController.navigate("login") {
+                        popUpTo("login") { inclusive = true }
+                    }
+                }
             )
         }
         composable("concerts") {

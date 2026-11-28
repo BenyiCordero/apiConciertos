@@ -17,7 +17,8 @@ import androidx.compose.ui.unit.dp
 fun HomeScreen(
     userName: String,
     onConcerts: () -> Unit,
-    onCreate: () -> Unit
+    onCreate: () -> Unit,
+    onLogout: () -> Unit
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -27,5 +28,6 @@ fun HomeScreen(
         Text("Encuentra experiencias musicales inolvidables.", style = MaterialTheme.typography.bodyLarge)
         Button(onClick = onConcerts, modifier = Modifier.fillMaxWidth()) { Text("Explorar conciertos") }
         OutlinedButton(onClick = onCreate, modifier = Modifier.fillMaxWidth()) { Text("Registrar concierto") }
+        OutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth()) { Text("Cerrar sesión") }
     }
 }
