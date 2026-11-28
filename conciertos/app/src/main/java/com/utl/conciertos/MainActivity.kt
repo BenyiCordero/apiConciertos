@@ -17,6 +17,7 @@ import com.utl.conciertos.presentation.concerts.ConcertDetailScreen
 import com.utl.conciertos.presentation.concerts.ConcertFormScreen
 import com.utl.conciertos.presentation.concerts.ConcertListScreen
 import com.utl.conciertos.presentation.home.HomeScreen
+import com.utl.conciertos.presentation.home.ProfileScreen
 import com.utl.conciertos.ui.theme.ConciertosTheme
 
 class MainActivity : ComponentActivity() {
@@ -56,10 +57,12 @@ private fun ConciertosNavigation() {
             route = "home/{userName}",
             arguments = listOf(navArgument("userName") { type = NavType.StringType })
         ) { entry ->
+            val userName = Uri.decode(entry.arguments?.getString("userName").orEmpty())
             HomeScreen(
-                userName = Uri.decode(entry.arguments?.getString("userName").orEmpty()),
-                onConcerts = { navController.navigate("concerts") },
+                userName = userName,
+                onConcerts = { navController.navigate("concerts/${Uri.encode(userName)}") },
                 onCreate = { navController.navigate("form") },
+                onProfile = { navController.navigate("profile/${Uri.encode(userName)}") },
                 onLogout = {
                     navController.navigate("login") {
                         popUpTo("login") { inclusive = true }
@@ -67,11 +70,34 @@ private fun ConciertosNavigation() {
                 }
             )
         }
-        composable("concerts") {
+        composable(
+            route = "concerts/{userName}",
+            arguments = listOf(navArgument("userName") { type = NavType.StringType })
+        ) { entry ->
             ConcertListScreen(
+                userName = Uri.decode(entry.arguments?.getString("userName").orEmpty()),
                 onBack = { navController.popBackStack() },
+                onHome = { navController.navigate("home/${entry.arguments?.getString("userName")}") },
+                onProfile = { navController.navigate("profile/${entry.arguments?.getString("userName")}") },
                 onDetail = { id -> navController.navigate("detail/${Uri.encode(id)}") },
                 onCreate = { navController.navigate("form") }
+            )
+        }
+        composable(
+            route = "profile/{userName}",
+            arguments = listOf(navArgument("userName") { type = NavType.StringType })
+        ) { entry ->
+            val userName = Uri.decode(entry.arguments?.getString("userName").orEmpty())
+            ProfileScreen(
+                userName = userName,
+                onHome = { navController.navigate("home/${Uri.encode(userName)}") },
+                onConcerts = { navController.navigate("concerts/${Uri.encode(userName)}") },
+                onCreate = { navController.navigate("form") },
+                onLogout = {
+                    navController.navigate("login") {
+                        popUpTo("login") { inclusive = true }
+                    }
+                }
             )
         }
         composable(

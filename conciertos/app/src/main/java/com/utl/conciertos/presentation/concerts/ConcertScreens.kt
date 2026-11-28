@@ -32,6 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.utl.conciertos.domain.model.Concierto
 import com.utl.conciertos.domain.model.ConciertoInput
 import com.utl.conciertos.presentation.common.AppTextField
+import com.utl.conciertos.presentation.common.ConcertBottomBar
 import com.utl.conciertos.presentation.common.ErrorContent
 import com.utl.conciertos.presentation.common.LoadingContent
 import com.utl.conciertos.presentation.common.UiState
@@ -55,7 +56,10 @@ private fun formatPrice(price: Double): String =
 
 @Composable
 fun ConcertListScreen(
+    userName: String,
     onBack: () -> Unit,
+    onHome: () -> Unit,
+    onProfile: () -> Unit,
     onDetail: (String) -> Unit,
     onCreate: () -> Unit,
     viewModel: ConcertListViewModel = viewModel()
@@ -69,6 +73,15 @@ fun ConcertListScreen(
     LaunchedEffect(Unit) { viewModel.cargar() }
 
     Scaffold(
+        bottomBar = {
+            ConcertBottomBar(
+                selected = "concerts",
+                onHome = onHome,
+                onConcerts = {},
+                onCreate = onCreate,
+                onProfile = onProfile
+            )
+        },
         topBar = {
             TopAppBar(
                 title = { Text("Conciertos") },

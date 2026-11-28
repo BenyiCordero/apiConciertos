@@ -2,10 +2,11 @@ package com.utl.conciertos.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFE1B7FF)
-val PurpleGrey80 = Color(0xFFD1C4E9)
-val Pink80 = Color(0xFFFFB7D5)
-
-val Purple40 = Color(0xFF7B2CBF)
-val PurpleGrey40 = Color(0xFF5E548E)
-val Pink40 = Color(0xFFC9184A)
+val ConcertPurple = Color(0xFF7C3AED)
+val ConcertIndigo = Color(0xFF312E81)
+val ConcertPink = Color(0xFFEC4899)
+val ConcertOrange = Color(0xFFF97316)
+val ConcertNight = Color(0xFF100B2E)
+val ConcertSurface = Color(0xFF211A47)
+val ConcertLavender = Color(0xFFE9D5FF)
+val ConcertBlue = Color(0xFF38BDF8)
